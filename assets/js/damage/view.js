@@ -35,10 +35,7 @@ document.addEventListener('DOMContentLoaded', async function () {
   const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
   const tooltipList = [...tooltipTriggerList].map((tooltipTriggerEl) => new bootstrap.Tooltip(tooltipTriggerEl));
   // JSONデータ読込
-  const data = await jsonData.load([
-    'pokemon', 'move', 'iqgroup', 'type', 'message',
-    'pokemon-stats.sky'
-  ]);
+  const data = await jsonData.load(['pokemon', 'move', 'iqgroup', 'type', 'message', 'pokemon-stats.sky']);
   PokemonData = data.pokemon;
   MoveData = data.move;
   IQGroupData = data.iqgroup;
@@ -276,7 +273,7 @@ function ApplyGenderControl(fighterName, pokemonId, genderId = -1, calc = true) 
       const gender = pokemon.Genders[i].Gender;
       const baseGenderValue = genderElements[i].value;
       // 性別をセット
-      genderElements[i].value = pokemon.Genders[i];
+      genderElements[i].value = gender;
       genderElements[i].disabled = false;
       genderLabelElements[i].textContent = genderTranslates[gender];
       if (genderId > 0 && gender == genderId) {
