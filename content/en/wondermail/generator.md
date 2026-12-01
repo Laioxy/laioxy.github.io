@@ -5,6 +5,13 @@ description: "Generate Wonder Mail passwords"
 weight: 1
 ---
 
+##### 2026/12/01
+
+- Mission type "[0A] Arrest outlaw" Mission Flag "[06] Hideout"
+  Mission type "[0B] Challenge request"
+  Mission type "[0C] Treasure Memo"
+  Automatically set the default fixed floors when selecting a combination that matches one of the predefined configurations.
+
 ##### 2026/11/21
 
 - Fixed an issue where all Pokémon with a secondary gender were incorrectly marked as ineligible for missions.

@@ -210,15 +210,14 @@ function setEvent() {
     applyMissionFloorElements(true);
     changeControlStatus();
     changeTemplateMonsters();
+    autoSetFixedFloor();
   });
 
   // 依頼フラグ
   missionFlagElement.addEventListener('change', function () {
     changeControlStatus();
     changeTemplateMonsters();
-
-    // 伝説の挑戦状の場合、対象1・対象2に対応するポケモン、固定フロアをセット
-    changeMissionFlagFromLegendaryChallenge();
+    autoSetFixedFloor();
   });
 
   // 報酬タイプ
@@ -1369,6 +1368,63 @@ function changeMissionFlagFromLegendaryChallenge() {
         break;
     }
     choicesInstances[missionFixedElement.id].setChoiceByValue(fixedFloorId);
+  }
+}
+
+/**
+ * 固定フロアを自動セット
+ */
+function autoSetFixedFloor() {
+  const missionType = parseInt(missionTypeElement.value);
+  const missionFlag = parseInt(missionFlagElement.value);
+  let fixedFloorId = 0;
+
+  // アジト依頼 => アジト1をセット
+  if (missionType == 10 && missionFlag == 6) {
+    fixedFloorId = 0xa0;
+  }
+
+  // 伝説の挑戦状 => 依頼主1
+  if (missionType == 11) {
+    switch (missionFlag) {
+      case 0: // 通常
+        fixedFloorId = 0x96;
+        break;
+      case 1: // ミュウツー
+        fixedFloorId = 0x91;
+        break;
+      case 2: // エンテイ
+        fixedFloorId = 0x92;
+        break;
+      case 3: // ライコウ
+        fixedFloorId = 0x93;
+        break;
+      case 4: // スイクン
+        fixedFloorId = 0x94;
+        break;
+      case 5: // ジラーチ
+        fixedFloorId = 0x95;
+        break;
+    }
+    if (missionFlag > 0) {
+      const missionClient = parseInt(missionClientElement.value);
+      choicesInstances[missionTarget1Element.id].setChoiceByValue(missionClient);
+      choicesInstances[missionTarget2Element.id].setChoiceByValue(0);
+    }
+  }
+
+  // おたからメモ => おたからメモ1をセット
+  if (missionType == 12) {
+    fixedFloorId = 0x73;
+  }
+
+  // 固定フロアをセット
+  if (fixedFloorId > 0) {
+    choicesInstances[missionFixedElement.id].setChoiceByValue(fixedFloorId);
+  }
+  // 非活性の場合0をセット
+  else if (missionFixedElement.disabled === true) {
+    choicesInstances[missionFixedElement.id].setChoiceByValue(0);
   }
 }
 
