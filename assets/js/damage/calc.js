@@ -39,6 +39,83 @@ import { Monster, DamageData, DungeonState, DamageCalcDiag, Move, NaturalGiftInf
 
 import { jsonData } from '../json_store.js';
 
+/** ダメージ乱数個数 */
+const DAMAGE_VARIANCE_COUNT = 0x4000;
+/** ダメージ乱数最低値 */
+const DAMAGE_VARIANCE_MIN_OUTCOME = 0xe000;
+/** ダメージ乱数最大値 */
+const DAMAGE_VARIANCE_DIVISOR = 0x10000;
+/** サイコウェーブ乱数個数 */
+const PSYCHIC_WAVE_RANDOM_COUNT = 0x100;
+/** プレゼント ダメージ定義 */
+const PRESENT_DAMAGE_VALUES = [0, 25, 50, 75];
+/** 乱数補正適用後のダメージ値 */
+const DAMAGE_VARIANCE_RESULTS = {
+  standard: new Array(DAMAGE_VARIANCE_COUNT),
+  psychicWave: new Array(PSYCHIC_WAVE_RANDOM_COUNT),
+  present: new Array(PRESENT_DAMAGE_VALUES.length),
+  magnitude: new Array(7),
+};
+const VARIABLE_FIXED_DAMAGE_MOVE_IDS = new Set([0x6c, 0x115, 0x128]);
+
+/**
+ * 乱数補正適用後のダメージ計算結果を取得する
+ * @param {*} moveId 技ID
+ * @returns
+ */
+function getDamageVarianceResults(moveId) {
+  switch (moveId) {
+    case 0x6c: // サイコウェーブ
+      return DAMAGE_VARIANCE_RESULTS.psychicWave;
+    case 0x115: // プレゼント
+      return DAMAGE_VARIANCE_RESULTS.present;
+    case 0x128: // マグニチュード
+      return DAMAGE_VARIANCE_RESULTS.magnitude;
+    default:
+      return DAMAGE_VARIANCE_RESULTS.standard;
+  }
+}
+
+/**
+ * 乱数補正を取得
+ * @param {*} roll ロール (0～16383)
+ * @returns
+ */
+function getDamageVariance(roll) {
+  return (roll + DAMAGE_VARIANCE_MIN_OUTCOME) / DAMAGE_VARIANCE_DIVISOR;
+}
+
+/**
+ * 基礎ダメージに乱数補正を適用
+ * また、最終ダメージに対し各種補正を適用
+ * @param {*} base 基礎ダメージ
+ * @param {*} variance 乱数補正
+ * @param {Boolean} isProjectile 投擲物補正の有無
+ * @param {Boolean} powerPitcherActive ごうわん補正の有無
+ * @param {Boolean} airBladeActive エアーブレード補正の有無
+ * @returns
+ */
+function calculateDamageWithVariance(base, variance, isProjectile, powerPitcherActive, airBladeActive) {
+  let damage = Math.round(base * variance);
+
+  // 投擲物(なげたもの) => x0.5
+  if (isProjectile) {
+    damage = Math.ceil(damage * Mechanics.CONST_0_50);
+
+    // ごうわん補正
+    if (powerPitcherActive) {
+      damage = Math.ceil(damage * Mechanics.POWER_PITCHER_DAMAGE_MULTIPLIER);
+    }
+  }
+
+  // エアーブレード補正 => x1.5
+  if (damage > 0 && airBladeActive) {
+    damage = Math.ceil(damage * Mechanics.AIR_BLADE_DAMAGE_MULTIPLIER);
+  }
+
+  return damage;
+}
+
 /**
  * 防御側に対して攻撃した時のタイプ相性を取得
  * @param {DungeonState} dungeon
@@ -978,23 +1055,34 @@ export function CalcDamage(
   dungeon.damageCalc.damageCalc = Math.round(base);
 
   const variance = dungeon.rng.rollDamageVariance();
-  base *= variance;
   dungeon.damageCalc.damageCalcRandomMultPct = Math.round(100 * variance);
-  damageOut.damage = Math.round(base);
-
-  // 投擲物 (なげたもの) -> x0.5
-  if (moveId == 0x195) {
-    damageOut.damage = Math.ceil(damageOut.damage * Mechanics.CONST_0_50);
+  // 投擲物 (なげたもの)
+  const isProjectile = moveId == 0x195;
+  // ごうわん
+  const powerPitcherActive = isProjectile && attacker.iqSkillEnabled(0x2f, dungeon);
+  // エアーブレード
+  const airBladeActive = attacker.exclusiveItemEffectActive(0x5b);
+  if (damageOut.damageVarianceResults) {
+    for (let i = 0; i < DAMAGE_VARIANCE_COUNT; i++) {
+      damageOut.damageVarianceResults[i] = calculateDamageWithVariance(
+        base,
+        getDamageVariance(i),
+        isProjectile,
+        powerPitcherActive,
+        airBladeActive,
+      );
+    }
+    damageOut.damageVarianceApplied = true;
   }
+  damageOut.damage = calculateDamageWithVariance(base, variance, isProjectile, powerPitcherActive, airBladeActive);
+
   // ごうわん補正 -> x1.5
-  if (moveId == 0x195 && attacker.iqSkillEnabled(0x2f, dungeon)) {
-    damageOut.damage = Math.ceil(damageOut.damage * Mechanics.POWER_PITCHER_DAMAGE_MULTIPLIER);
+  if (isProjectile && powerPitcherActive) {
     dungeon.damageDetailLog.isPowerPitcherActive = true;
   }
 
   // エアーブレード -> x1.5
-  if (damageOut.damage > 0 && attacker.exclusiveItemEffectActive(0x5b)) {
-    damageOut.damage = Math.ceil(damageOut.damage * Mechanics.AIR_BLADE_DAMAGE_MULTIPLIER);
+  if (damageOut.damage > 0 && airBladeActive) {
     dungeon.damageDetailLog.isAirBladeActive = true;
   }
 
@@ -1890,49 +1978,40 @@ export function RunCalcDamage(dungeon, attacker, defender, move, attackPower) {
     console.error('TypeData not found');
     return;
   }
-  const dungeonMin = deepClone(dungeon);
-  const dungeonMax = deepClone(dungeon);
-  const attackerMin = deepClone(attacker);
-  const defenderMin = deepClone(defender);
-  const attackerMax = deepClone(attacker);
-  const defenderMax = deepClone(defender);
-  const moveMin = deepClone(move);
-  const moveMax = deepClone(move);
-
   dungeon.rng.varianceDial = 0.5;
-  dungeonMin.rng.varianceDial = 0;
-  dungeonMax.rng.varianceDial = 1;
 
   const details = new DamageData();
-  const detailsMinVar = new DamageData();
-  const detailsMaxVar = new DamageData();
+  details.damageVarianceResults = getDamageVarianceResults(move.id);
+  const damageVarianceResults = details.damageVarianceResults;
+  damageVarianceResults[0] = undefined;
   let damage = 0;
-  let damageMinVar = 0;
-  let damageMaxVar = 0;
 
   // なげたもの (投擲物)
   if (move.id == 0x195) {
     damage = simulateDamageCalcProjectile(details, dungeon, attacker, defender, attackPower);
-    damageMinVar = simulateDamageCalcProjectile(details, dungeonMin, attackerMin, defenderMin, attackPower);
-    damageMaxVar = simulateDamageCalcProjectile(details, dungeonMax, attackerMax, defenderMax, attackPower);
   }
   // 通常の技
   else {
     damage = simulateDamageCalc(details, dungeon, attacker, defender, move);
-    damageMinVar = simulateDamageCalc(details, dungeonMin, attackerMin, defenderMin, moveMin);
-    damageMaxVar = simulateDamageCalc(details, dungeonMax, attackerMax, defenderMax, moveMax);
+  }
+
+  if (details.noDamage) {
+    damageVarianceResults.fill(0);
+  } else if (damageVarianceResults[0] === undefined) {
+    damageVarianceResults.fill(damage);
   }
 
   const result = new CalcDamageResult();
   if (details.healed) {
     result.avgDamage = details.damage;
-    result.minDamage = detailsMinVar.damage;
-    result.maxDamage = detailsMaxVar.damage;
+    result.minDamage = 0;
+    result.maxDamage = 0;
   } else {
     result.avgDamage = damage;
-    result.minDamage = damageMinVar;
-    result.maxDamage = damageMaxVar;
+    result.minDamage = damageVarianceResults[0];
+    result.maxDamage = damageVarianceResults[damageVarianceResults.length - 1];
   }
+  result.damages = damageVarianceResults;
   result.healed = details.healed;
 
   if (
@@ -1974,8 +2053,10 @@ export function RunCalcDamage(dungeon, attacker, defender, move, attackPower) {
   calcDetails.staticDamageMult = calc.staticDamageMult;
   calcDetails.damageCalc = calc.damageCalc;
   calcDetails.avgRandomDamageMultPct = calc.damageCalcRandomMultPct;
-  calcDetails.minRandomDamageMultPct = dungeonMin.damageCalc.damageCalcRandomMultPct;
-  calcDetails.maxRandomDamageMultPct = dungeonMax.damageCalc.damageCalcRandomMultPct;
+  calcDetails.minRandomDamageMultPct = details.damageVarianceApplied ? Math.round(100 * getDamageVariance(0)) : 0;
+  calcDetails.maxRandomDamageMultPct = details.damageVarianceApplied
+    ? Math.round(100 * getDamageVariance(DAMAGE_VARIANCE_COUNT - 1))
+    : 0;
 
   const modDetails = calcDetails.modifiers;
   modDetails.itemAtk = calc.itemAtkModifier;
@@ -2055,6 +2136,15 @@ function deepClone(obj) {
 function simulateDamageCalcFixedDynamic(damageData, dungeon, attacker, defender, move, damage) {
   const attackType = attacker.getMoveType(move.id, dungeon);
   const moveCategory = getMoveCategory(move.id);
+  const hasVariableFixedDamage = VARIABLE_FIXED_DAMAGE_MOVE_IDS.has(move.id);
+  const varianceState =
+    damageData.damageVarianceResults && hasVariableFixedDamage
+      ? {
+          dungeon: deepClone(dungeon),
+          attacker: deepClone(attacker),
+          defender: deepClone(defender),
+        }
+      : null;
   const fixedDamage = calcDamageFixedApplyEffects(
     damageData,
     dungeon,
@@ -2076,7 +2166,71 @@ function simulateDamageCalcFixedDynamic(damageData, dungeon, attacker, defender,
   }
   dungeon.damageDetailLog.isFixedDamage = true;
 
-  return runMockDamageSequence(dungeon, attacker, defender, move.id, damageData);
+  // 基礎ダメージ計算
+  const result = runMockDamageSequence(dungeon, attacker, defender, move.id, damageData);
+  // 各乱数を適用した固定ダメージを計算
+  if (damageData.damageVarianceResults) {
+    if (varianceState) {
+      calculateDynamicFixedDamageRange(damageData.damageVarianceResults, varianceState, move, attackType, moveCategory);
+    } else {
+      damageData.damageVarianceResults.fill(result);
+    }
+  }
+  return result;
+}
+
+/**
+ * 乱数を網羅して固定ダメージを計算
+ * @param {*} results
+ * @param {*} state
+ * @param {*} move
+ * @param {*} attackType
+ * @param {*} moveCategory
+ */
+function calculateDynamicFixedDamageRange(results, state, move, attackType, moveCategory) {
+  const damageByInput = new Map();
+  const damageData = new DamageData();
+  for (let roll = 0; roll < results.length; roll++) {
+    let damage;
+    switch (move.id) {
+      case 0x6c: // サイコウェーブ
+        damage = (state.attacker.level * (0x80 + roll)) >> 8;
+        damage = Math.min(Math.max(damage, 1), 199);
+        break;
+      case 0x115: // プレゼント
+        damage = PRESENT_DAMAGE_VALUES[roll];
+        break;
+      case 0x128: // マグニチュード
+        damage = Mechanics.MAGNITUDE_DAMAGE_TABLE[roll];
+        if (state.defender.statuses.digging) {
+          damage *= 2;
+        }
+        break;
+      default:
+        results[roll] = 0;
+        continue;
+    }
+
+    if (move.id == 0x115 && damage == 0) {
+      results[roll] = 0;
+      continue;
+    }
+    if (!damageByInput.has(damage)) {
+      damageByInput.set(
+        damage,
+        calcDamageFixedApplyEffects(
+          damageData,
+          state.dungeon,
+          state.attacker,
+          state.defender,
+          attackType,
+          moveCategory,
+          damage,
+        ),
+      );
+    }
+    results[roll] = damageByInput.get(damage);
+  }
 }
 
 /**

@@ -572,6 +572,10 @@ export class DamageData {
 
   // 回復したか (ツール上では未使用)
   healed = false;
+
+  // 乱数ごとのダメージ (計算ツール用)
+  damageVarianceResults = null;
+  damageVarianceApplied = false;
 }
 
 /**
