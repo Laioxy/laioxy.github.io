@@ -15,6 +15,9 @@
   {{ end }}
   {{ $abilities = sort $abilities "Name" }}
 
+  {{/* 威力データ取得 */}}
+  {{ $commonParams := hugo.Data.params.common }}
+
   {{/* 言語ごとのパラメータ・翻訳文言をJSに渡す */}}
   {{ $params := index hugo.Data.params .Lang }}
   {{ $translatePokemon := index hugo.Data.translate.pokemon .Lang }}
@@ -80,13 +83,13 @@
         <table class="table table-bordered w-auto m-0">
           <tr>
             <th class="text-nowrap">威力</th>
-            {{ range $.Site.Params.hiddenpowerPowerTable }}
+            {{ range $commonParams.hiddenpowerPowerTable }}
               <td class="text-end">{{ . }}</td>
             {{ end }}
           </tr>
           <tr>
             <th class="text-nowrap">星の数</th>
-            {{ range $.Site.Params.hiddenpowerPowerTable }}
+            {{ range $commonParams.hiddenpowerPowerTable }}
               <td class="text-end">
                 ★{{ partial "methods/GetMovePowerStar" . }}
               </td>
