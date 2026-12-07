@@ -1513,8 +1513,7 @@ export function simulateDamageCalc(damageData, dungeon, attacker, defender, move
         attacker.statuses.burn ||
         attacker.statuses.poison ||
         attacker.statuses.bad_poison ||
-        attacker.statuses.paralysis ||
-        attacker.statuses.identifying
+        attacker.statuses.paralysis
       ) {
         damageMult = Mechanics.FACADE_DAMAGE_MULTIPLIER;
       }

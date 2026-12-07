@@ -233,8 +233,6 @@ export class Monster {
       this.statuses.bad_poison ||
       // まひ
       this.statuses.paralysis ||
-      // しきべつ？みやぶられた？
-      this.statuses.identifying ||
       // こんらん
       this.statuses.confusion ||
       // いえき
@@ -450,7 +448,6 @@ class Statuses {
   poison = false; // どく
   bad_poison = false; // もうどく
   paralysis = false; // まひ
-  identifying = false; // しきべつ (?)
 
   /* 心 */
   confusion = false; // こんらん
@@ -507,7 +504,7 @@ class Statuses {
     if (this.sleep + this.nightmare + this.napping > 1) {
       return false;
     }
-    if (this.burn + this.poison + this.bad_poison + this.paralysis + this.identifying > 1) {
+    if (this.burn + this.poison + this.bad_poison + this.paralysis > 1) {
       return false;
     }
     if (this.reflect + this.light_screen + this.lucky_chant > 1) {
