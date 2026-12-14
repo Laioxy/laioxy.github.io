@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ナビゲーションバーのスクロール時制御
-  const navbar = document.getElementById('navbar');
+  const navbar = document.querySelector('.navbar');
   if (navbar) {
     let lastScrollY = window.scrollY;
     window.addEventListener(
