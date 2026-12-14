@@ -61,14 +61,35 @@ window.choicesOptions = {
   });
 })();
 
-// 言語切替時にクエリパラメータを保持
 document.addEventListener('DOMContentLoaded', () => {
+  // 言語切替時にクエリパラメータを保持
   const langSwitchLinks = document.querySelectorAll('#lang-switch .lang-switch-link');
   langSwitchLinks.forEach((link) => {
     const url = new URL(link.href);
     url.search = window.location.search;
     link.href = url.toString();
   });
+
+  // ナビゲーションバーのスクロール時制御
+  const navbar = document.getElementById('navbar');
+  if (navbar) {
+    let lastScrollY = window.scrollY;
+    window.addEventListener(
+      'scroll',
+      () => {
+        const currentScrollY = window.scrollY;
+        if (currentScrollY > lastScrollY && currentScrollY > navbar.offsetHeight) {
+          // 下スクロール：非表示
+          navbar.classList.add('navbar-hidden');
+        } else {
+          // 上スクロール：表示
+          navbar.classList.remove('navbar-hidden');
+        }
+        lastScrollY = currentScrollY;
+      },
+      { passive: true },
+    );
+  }
 });
 
 /**
