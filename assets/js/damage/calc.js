@@ -1564,7 +1564,7 @@ export function simulateDamageCalc(damageData, dungeon, attacker, defender, move
       damageMult = Mechanics.DIG_DAMAGE_MULTIPLIER;
       break;
     case 0x14: // いかりのまえば
-      fixedDamage = Math.floor(defender.hp / 2);
+      fixedDamage = Math.ceil(defender.hp / 2);
       return simulateDamageCalcFixedStatic(damageData, dungeon, attacker, defender, move, fixedDamage);
     case 0x1f: // ウェザーボール
       return simulateDamageCalcWeatherBall(damageData, dungeon, attacker, defender, move.ginseng);
