@@ -692,6 +692,6 @@ export function getMonsterWeight(pokemonId) {
     return;
   }
   const pokemon = pokemonData[pokemonId];
-  const raw = pokemon.Weight;
-  return ((raw >> 8) + (raw & 0xff)) / 0x100;
+  const raw = Number(pokemon.Weight);
+  return raw / 0x100;
 }
