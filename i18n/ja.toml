@@ -16,6 +16,10 @@ close = "閉じる"
 copy = "コピー"
 changelog = "更新履歴"
 related = "関連"
+level = "レベル"
+iqvalue = "かしこさ"
+iqgroup = "かしこさグループ"
+status = "ステータス"
 
 copyright = """
 ポケットモンスター(ポケモン・Pokémon)の著作権及び商標、本サイトに掲載しているゲーム画面・キャラクターなどの画像は任天堂及び関連企業に帰属します。
@@ -53,6 +57,38 @@ hatenaBlog = "はてなブログ"
 outputFullWidth = "全角文字で出力"
 outputHalfWidth = "半角文字で出力"
 outputWithoutSpaceLinebreak = "スペース・改行を含めずに出力"
+
+[dungeonCalc]
+otherSettings = "その他"
+hiddenPower = "めざめるパワー"
+hiddenPowerType = "めざめるパワーのタイプ"
+hiddenPowerPower = "めざめるパワーの威力"
+linkedMoves = "連結技"
+power = "威力"
+movesOutOfPp = "PPが0になった技"
+player = "プレイヤー"
+typeSlot = "タイプ"
+abilitySlot = "特性"
+applyStatus = "ステータスに適用"
+statusRank = "能力ランク"
+halfRank = "半減ランク"
+moves = "技"
+regularAttack = "通常攻撃"
+level = "レベル"
+version = "バージョン"
+weather = "天候"
+floor = "フロア"
+japaneseRegion = "日本版"
+dungeon = "ダンジョン"
+removeMove = "技を削除"
+attack = "攻撃"
+defense = "防御"
+specialAttack = "特攻"
+specialDefense = "特防"
+negativeStatus = "悪い状態"
+lowHp = "HP低下"
+burn = "やけど"
+moveLimit = "(最大8個)"
 
 # ふしぎなメール生成機
 [wondermail]
@@ -166,7 +202,6 @@ generatePassword = "ふっかつ/おれいのメールを生成"
 [rescue.duplicate]
 duplicatePassword = "パスワード複製"
 enterPasswordPlaceholder = "たすけてメールのパスワードを入力 (スペース・改行可)"
-
 
 # リスト
 [listIdToHex]

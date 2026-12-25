@@ -1,0 +1,439 @@
+{{ define "title" }}
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  <meta name="og:title" content="{{ .Title }} | {{ .Site.Title }}" />
+{{ end }}
+
+{{ define "main" }}
+  {{ partial "methods/SetScssMinify.html" "damage/dungeon-calc" }}
+  {{/* 言語ごとのパラメータ・翻訳文言をJSに渡す */}}
+  {{ $params := index hugo.Data.params .Lang }}
+  {{ $translatePokemon := index hugo.Data.translate.pokemon .Lang }}
+  {{ $translateDungeonCalc := index hugo.Data.translate.damage.dungeonCalc .Lang }}
+  <script>
+    window.PARAMS = JSON.parse('{{ $params | jsonify }}');
+    Object.assign(window.translate, {
+      pokemon: JSON.parse('{{ $translatePokemon | jsonify }}'),
+      dungeonCalc: JSON.parse('{{ $translateDungeonCalc | jsonify }}'),
+    });
+  </script> {{ partial "jsbuild" (dict "src" "js/damage/dungeon-calc/view.js") }}
+
+
+  <div
+    class="container-xxl"
+    id="dungeon-calc"
+    data-is-damage-calc="true"
+    data-nature-power-table="{{ hugo.Data.params.common.naturepowerTable | jsonify }}">
+    {{ partial "breadcrumb.html" (dict "page" . "title" .Title) }}
+    <div
+      class="d-flex flex-column flex-md-row align-items-start justify-content-md-between gap-2 mb-3">
+      <h3 class="mb-0">{{ .Title }}</h3>
+      <button
+        type="button"
+        class="btn btn-sm btn-primary text-nowrap"
+        data-bs-toggle="modal"
+        data-bs-target="#modal-about-changelog">
+        About /
+        {{ T "changelog" }}
+      </button>
+    </div>
+
+    <div class="d-flex flex-column flex-md-row gap-2 align-items-start">
+      <div class="left-block">
+        <details class="card" open>
+          <summary class="card-header">{{ T "dungeonCalc.player" }}</summary>
+          <div class="card-body">
+            <div class="d-flex flex-column gap-2">
+              {{/* ポケモン */}}
+              <div class="col-12">
+                <h5>{{ T "pokemon" }}</h5>
+                <div class="form-floating">
+                  <button
+                    class="form-select text-start"
+                    id="attacker-pokemon-selector"
+                    type="button"
+                    data-pokemon-selector-open
+                    data-pokemon-input="attacker-pokemon"
+                    aria-haspopup="dialog"
+                    aria-controls="pokemon-selector-modal"></button>
+                  <input
+                    id="attacker-pokemon"
+                    class="pokemon-selection-value"
+                    type="hidden"
+                    value="1" />
+                  <label class="form-label" for="attacker-pokemon-selector">
+                    {{ T "pokemon" }}
+                  </label>
+                </div>
+              </div>
+
+              {{/* タイプ */}}
+              <div class="col-12">
+                <div class="input-group">
+                  {{ range seq 2 }}
+                    <div class="form-floating">
+                      <select
+                        class="form-select player-type"
+                        id="attacker-type-{{ . }}"></select>
+                      <label class="form-label" for="attacker-type-{{ . }}">
+                        {{ T "dungeonCalc.typeSlot" }}{{ . }}
+                      </label>
+                    </div>
+                  {{ end }}
+                </div>
+              </div>
+
+              {{/* 特性 */}}
+              <div class="col-12">
+                <div class="input-group">
+                  {{ range seq 2 }}
+                    <div class="form-floating">
+                      <button
+                        type="button"
+                        class="form-select text-start"
+                        id="attacker-ability-selector-{{ . }}"
+                        data-message-selector-open
+                        data-message-input="attacker-ability-{{ . }}"
+                        data-message-index="{{ index $params "MESSAGE_ABILITY_NAME_INDEX" }}"
+                        data-message-count="124"
+                        data-show-id="false"
+                        data-sort="name"
+                        data-empty-id-label="-"
+                        aria-haspopup="dialog"
+                        aria-controls="message-selector-modal"></button>
+                      <input
+                        class="player-ability"
+                        id="attacker-ability-{{ . }}"
+                        type="hidden"
+                        value="0" />
+                      <label
+                        class="form-label"
+                        for="attacker-ability-selector-{{ . }}">
+                        {{ T "dungeonCalc.abilitySlot" }}{{ . }}
+                      </label>
+                    </div>
+                  {{ end }}
+                </div>
+              </div>
+
+              {{/* 道具 */}}
+              <div class="row d-flex align-items-center">
+                <div class="col-12 col-md-3 mb-2 mb-md-0">
+                  <label for="attacker-item-selector">{{ T "item" }}</label>
+                </div>
+                <div class="col-12 col-md-9">
+                  <button
+                    class="form-select text-start"
+                    id="attacker-item-selector"
+                    type="button"
+                    data-item-selector-open
+                    data-item-input="attacker-item"
+                    data-is-bandle-aura-bow="true"
+                    data-allowed-ids="[0,26,37,40,43,50,66,67,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,89,90,91,93,94,95,96,97,104,105,106,107,117,118,428]"
+                    aria-haspopup="dialog"
+                    aria-controls="item-selector-modal">
+                    -
+                  </button>
+                  <input id="attacker-item" type="hidden" value="0" />
+                </div>
+              </div>
+
+              {{/* レベル */}}
+              <div class="col-12 mt-3">
+                <h5>{{ T "status" }}</h5>
+                <div class="input-group">
+                  <span class="input-group-text" for="attacker-level">
+                    {{ T "dungeonCalc.level" }}
+                  </span>
+                  <input
+                    id="attacker-level"
+                    type="number"
+                    class="form-control"
+                    value="1"
+                    max="100"
+                    min="1" />
+                  <button
+                    type="button"
+                    id="attacker-apply-status"
+                    class="btn btn-outline-secondary">
+                    {{ T "dungeonCalc.applyStatus" }}
+                  </button>
+                </div>
+              </div>
+
+              {{/* ステータス */}}
+              <div class="col-12">
+                {{ $statusProperties := slice
+                  (dict "name" (T "dungeonCalc.attack") "class" "atk")
+                  (dict "name" (T "dungeonCalc.defense") "class" "def")
+                  (dict "name" (T "dungeonCalc.specialAttack") "class" "spa")
+                  (dict "name" (T "dungeonCalc.specialDefense") "class" "spd")
+                }}
+                <div class="table-floating">
+                  {{ range $statusProperties }}
+                    <div class="row">
+                      <div class="col">
+                        <div class="input-group">
+                          <div class="form-floating">
+                            <input
+                              type="number"
+                              class="status-value-{{ .class }} form-control"
+                              value="1"
+                              max="255"
+                              min="0" />
+                            <label>
+                              {{ .name }}
+                            </label>
+                          </div>
+                          <div class="form-floating">
+                            <input
+                              type="number"
+                              class="status-stage-{{ .class }} form-control"
+                              value="10"
+                              max="20"
+                              min="0" />
+                            <label>{{ T "dungeonCalc.statusRank" }}</label>
+                          </div>
+                          <div class="form-floating">
+                            <input
+                              type="number"
+                              class="status-half-{{ .class }} form-control"
+                              value="0"
+                              max="0"
+                              min="-7" />
+                            <label>{{ T "dungeonCalc.halfRank" }}</label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  {{ end }}
+                </div>
+              </div>
+
+              <div class="col-12 d-flex flex-wrap gap-3">
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    id="attacker-burn" />
+                  <label class="form-check-label" for="attacker-burn">
+                    {{ T "dungeonCalc.burn" }}
+                  </label>
+                </div>
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    id="attacker-negative-status" />
+                  <label
+                    class="form-check-label"
+                    for="attacker-negative-status">
+                    {{ T "dungeonCalc.negativeStatus" }}
+                  </label>
+                </div>
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    id="attacker-low-hp" />
+                  <label class="form-check-label" for="attacker-low-hp">
+                    {{ T "dungeonCalc.lowHp" }}
+                  </label>
+                </div>
+              </div>
+
+              {{/* 技 */}}
+              <div class="col-12 mt-3">
+                <h5 class="d-flex align-items-baseline gap-1">
+                  {{ T "dungeonCalc.moves" }}
+                  <small>{{ T "dungeonCalc.moveLimit" }}</small>
+                </h5>
+                <div
+                  id="pokemon-move-list"
+                  class="d-flex flex-column gap-2"></div>
+                <button
+                  type="button"
+                  id="add-pokemon-move"
+                  class="btn btn-outline-secondary mt-2">
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="card mt-2 dungeon-calc-other">
+          <summary class="card-header" role="button">
+            {{ T "dungeonCalc.otherSettings" }}
+          </summary>
+          <div class="card-body">
+            <div class="d-flex flex-column gap-2">
+              <div class="input-group">
+                <label
+                  class="input-group-text"
+                  for="attacker-hidden-power-type">
+                  {{ T "dungeonCalc.hiddenPowerType" }}
+                </label>
+                <select
+                  class="form-select"
+                  id="attacker-hidden-power-type"></select>
+              </div>
+              <div class="input-group">
+                <label
+                  class="input-group-text"
+                  for="attacker-hidden-power-power">
+                  {{ T "dungeonCalc.hiddenPowerPower" }}
+                </label>
+                <select class="form-select" id="attacker-hidden-power-power">
+                  {{ range hugo.Data.params.common.hiddenpowerPowerTable }}
+                    <option value="{{ . }}">{{ . }}</option>
+                  {{ end }}
+                </select>
+              </div>
+              <div class="input-group">
+                <label class="input-group-text" for="attacker-moves-out-of-pp">
+                  {{ T "dungeonCalc.movesOutOfPp" }}
+                </label>
+                <select class="form-select" id="attacker-moves-out-of-pp">
+                  {{ range seq 0 3 }}
+                    <option value="{{ . }}">{{ . }}</option>
+                  {{ end }}
+                </select>
+              </div>
+              <div class="form-check form-switch">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  role="switch"
+                  id="attacker-linked-moves" />
+                <label class="form-check-label" for="attacker-linked-moves">
+                  {{ T "dungeonCalc.linkedMoves" }}
+                </label>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="flex-grow-1 w-100">
+        {{/* ダンジョン選択 */}}
+        <details class="card" open>
+          <summary class="card-header">{{ T "dungeonCalc.dungeon" }}</summary>
+          <div class="card-body">
+            <div class="row g-2">
+              <div class="col-12 col-md-6">
+                <div class="form-floating">
+                  <select class="form-select" id="dungeon-version">
+                    <option value="s" selected>{{ T "version.sky" }}</option>
+                    <option value="t">{{ T "version.time" }}</option>
+                    <option value="y">{{ T "version.darkness" }}</option>
+                  </select>
+                  <label class="form-label" for="dungeon-version">
+                    {{ T "dungeonCalc.version" }}
+                  </label>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="form-floating">
+                  <select class="form-select" id="dungeon-weather"></select>
+                  <label class="form-label" for="dungeon-weather">
+                    {{ T "dungeonCalc.weather" }}
+                  </label>
+                </div>
+              </div>
+              <div class="col-12 col-lg-8">
+                <div class="form-floating">
+                  <button
+                    class="form-select text-start"
+                    id="dungeon-selector-button"
+                    type="button"
+                    data-dungeon-selector-open
+                    data-dungeon-input="dungeon-dungeon"
+                    aria-haspopup="dialog"
+                    aria-controls="dungeon-selector-modal"></button>
+                  <input id="dungeon-dungeon" type="hidden" value="1" />
+                  <label class="form-label" for="dungeon-selector-button">
+                    {{ T "dungeonCalc.dungeon" }}
+                  </label>
+                </div>
+              </div>
+              <div class="col-12 col-lg-4">
+                <div class="input-group">
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    id="dungeon-previous-floor"
+                    aria-label="{{ T "dungeonCalc.previousFloor" }}">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                  </button>
+                  <div class="form-floating flex-grow-1">
+                    <select class="form-select" id="dungeon-floor"></select>
+                    <label class="form-label" for="dungeon-floor">
+                      {{ T "dungeonCalc.floor" }}
+                    </label>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    id="dungeon-next-floor">
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    id="dungeon-region-jp"
+                    {{ if eq .Lang "ja" }}checked{{ end }} />
+                  <label class="form-check-label" for="dungeon-region-jp">
+                    {{ T "dungeonCalc.japaneseRegion" }}
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        {{/* 出現ポケモン */}}
+        <div
+          class="d-flex flex-column gap-2 mt-2"
+          id="dungeon-pokemon-list"></div>
+      </div>
+    </div>
+
+    {{ partial "components/modal/pokemon.html" . }}
+    {{ partial "components/modal/item.html" . }}
+    {{ partial "components/modal/move.html" . }}
+    {{ partial "components/modal/dungeon.html" . }}
+    {{ partial "components/modal/message.html" . }}
+
+
+    <div
+      class="modal fade"
+      id="modal-about-changelog"
+      tabindex="-1"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5">About / {{ T "changelog" }}</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="{{ T "close" }}"></button>
+          </div>
+          <div class="modal-body">
+            {{ .Content }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div></div>
+{{ end }}

@@ -1,0 +1,43 @@
+#dungeon-calc {
+  .dungeon-calc-other .input-group-text {
+    width: 60%;
+    flex: 0 0 60%;
+    white-space: normal;
+  }
+
+  #dungeon-pokemon-list > details > summary {
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  #dungeon-pokemon-list .dungeon-calc-toggle {
+    transition: transform 0.15s ease;
+  }
+
+  #dungeon-pokemon-list details[open] .dungeon-calc-toggle {
+    transform: rotate(180deg);
+  }
+
+  .dungeon-calc-type-sprite {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .btn {
+    touch-action: manipulation;
+  }
+
+  .left-block {
+    width: 100%;
+
+    // breakpoint: lg
+    // PC時は25.5remで固定
+    @media (min-width: 768px) {
+      width: auto;
+      min-width: 25rem;
+    }
+  }
+}

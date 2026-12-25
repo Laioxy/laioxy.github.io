@@ -8,6 +8,9 @@
   {{ $minify.Publish }}
 {{ end }}
 
+{{ $pokemon_sprite_json := resources.Get "data/pokemonSprite.json" | transform.Unmarshal }}
+{{ partial "publishSprite" $pokemon_sprite_json }}
+
 
 <!doctype html>
 <html lang="{{ .Site.Language.Lang }}" data-bs-theme="light">
@@ -107,7 +110,7 @@
 
   </head>
   <body class="bg-body">
-    <nav class="navbar bg-body-tertiary fixed-top">
+    <nav class="navbar bg-body-tertiary fixed-top" id="navbar">
       <div class="container-fluid">
         {{ with site.GetPage "/index.md" }}
           <a class="navbar-brand fw-bold" href="{{ .RelPermalink }}">
@@ -166,9 +169,20 @@
               </div>
             {{ end }}
 
+            {{/* ダメージ計算系 */}}
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+              {{ range where .Site.RegularPages "Section" "damage" }}
+                <li class="nav-item">
+                  <a class="nav-link" href="{{ .RelPermalink }}">
+                    {{ .Title }}
+                  </a>
+                </li>
+              {{ end }}
+            </ul>
+
+            <hr />
+
             {{ $section1 := slice
-              "/damage/calc.md"
-              "/damage/hiddenpower.md"
               "/checker/pokemon.md"
             }}
             <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">

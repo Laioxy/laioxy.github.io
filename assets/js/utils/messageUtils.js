@@ -39,6 +39,20 @@ export class MessageUtils {
   }
 
   /**
+   * 道具名を取得
+   * @param {*} id 道具ID
+   * @returns
+   */
+  getItemName(id) {
+    const params = Number(window.PARAMS['MESSAGE_ITEM_NAME_INDEX']);
+    if (!params) {
+      console.error("window.PARAMS['MESSAGE_ITEM_NAME_INDEX'] not found");
+      return null;
+    }
+    return this.#MessageData[params + Number(id)];
+  }
+
+  /**
    * 技名を取得
    * @param {*} id 技ID
    * @returns

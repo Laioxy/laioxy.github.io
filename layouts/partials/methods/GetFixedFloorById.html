@@ -1,2 +1,2 @@
 {{ $fixed_json := resources.Get "data/fixed.json" | transform.Unmarshal }}
-{{ return index $fixed_json (int .) }}
+{{ return index $fixed_json.fixed_floors (int .) }}

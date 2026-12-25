@@ -1,25 +1,59 @@
 <!-- 対象のポケモンIDを含む固定フロアを検索 -->
-{{ $entityPokemon_json := resources.Get "data/entityPokemon.json" | transform.Unmarshal }}
-{{ $fixed_json := resources.Get "data/fixed.json" | transform.Unmarshal }}
+{{ $fixedData := resources.Get "data/fixed.json" | transform.Unmarshal }}
 {{ $id := int . }}
+{{ $entityData := $fixedData.entity }}
 
 
 <!-- ポケモンIDからエンティティIDを検索 -->
-{{ $searchPoke := slice }}
-{{ range $i, $entityPokemon := $entityPokemon_json }}
-  {{ if eq (int $entityPokemon.PokemonId) $id }}
-    {{ $searchPoke = $searchPoke | append (dict "id" $i "entity" $entityPokemon) }}
+{{ $monsterIndexes := slice }}
+{{ range $i, $monster := $entityData.monster_spawn_list }}
+  {{ if eq (int $monster.md_idx) $id }}
+    {{ $monsterIndexes = $monsterIndexes | append $i }}
+  {{ end }}
+{{ end }}
+{{ $spawnRuleIndexes := slice }}
+{{ range $i, $spawn := $entityData.entity_spawn_table }}
+  {{ if in $monsterIndexes (int $spawn.monster_id) }}
+    {{ $spawnRuleIndexes = $spawnRuleIndexes | append $i }}
   {{ end }}
 {{ end }}
 
-
 <!-- 対象のエンティティを持つ固定フロアを検索 -->
 {{ $result := slice }}
-{{ range $search := $searchPoke }}
-  {{ range $i, $fixed := $fixed_json }}
-    {{ $matches := where $fixed.Entries "EntityId" $search.id }}
-    {{ with $matches }}
-      {{ $result = $result | append (dict "id" $i "fixed" $fixed "entity" $search.entity) }}
+{{ if and (gt $id 0) (ne $id 553) }}
+  {{ range $fixed := $fixedData.fixed_floors }}
+    {{ $matchedMonsterIndexes := slice }}
+    {{ range $action := $fixed.actions }}
+      {{ if isset $action "entity_rule_id" }}
+        {{ $spawnRuleId := int $action.entity_rule_id }}
+        {{ if in $spawnRuleIndexes $spawnRuleId }}
+          {{ $spawn := index $entityData.entity_spawn_table $spawnRuleId }}
+          {{ $monsterIndex := int $spawn.monster_id }}
+          {{ if not (in $matchedMonsterIndexes $monsterIndex) }}
+            {{ $matchedMonsterIndexes = $matchedMonsterIndexes | append $monsterIndex }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ range $monsterIndex := $matchedMonsterIndexes }}
+      {{ $monster := index $entityData.monster_spawn_list $monsterIndex }}
+      {{ $status := index $entityData.monster_spawn_stats_table (int $monster.stats_entry) }}
+      {{ $entity := dict
+        "PokemonId" $monster.md_idx
+        "StatusId" $monster.stats_entry
+        "EntityType" $monster.enemy_settings
+        "Status" (dict
+          "Lv" $status.level
+          "Exp" $status.exp_yield
+          "Unused" $status.unkA
+          "H" $status.H
+          "A" $status.A
+          "B" $status.B
+          "C" $status.C
+          "D" $status.D
+        )
+      }}
+      {{ $result = $result | append (dict "id" $fixed.Id "fixed" $fixed "entity" $entity) }}
     {{ end }}
   {{ end }}
 {{ end }}
@@ -28,6 +62,6 @@
 <!--
   id: 固定フロアID
   fixed: 固定フロアデータ (fixed.json)
-  entity: ポケモンエンティティデータ (entityPokemon.json)
+  entity: 固定フロア内のポケモンエンティティ
 -->
 {{ return $result }}

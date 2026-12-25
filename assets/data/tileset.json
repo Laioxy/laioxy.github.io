@@ -1,0 +1,1793 @@
+[
+  {
+    "secondaryTerrainType": 1,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 4,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 2,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 5,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 1,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 1,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 67108864,
+    "secretPowerEffectId": 3,
+    "camouflageType": 3,
+    "naturePowerVariant": 10,
+    "overlayTextureId": 0,
+    "isWaterTileset": true
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 67108864,
+    "secretPowerEffectId": 3,
+    "camouflageType": 3,
+    "naturePowerVariant": 10,
+    "overlayTextureId": 0,
+    "isWaterTileset": true
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 2,
+    "camouflageType": 9,
+    "naturePowerVariant": 14,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 2,
+    "camouflageType": 9,
+    "naturePowerVariant": 14,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 2,
+    "camouflageType": 9,
+    "naturePowerVariant": 14,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 5,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 5,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 2,
+    "camouflageType": 9,
+    "naturePowerVariant": 14,
+    "overlayTextureId": 5,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 2,
+    "camouflageType": 9,
+    "naturePowerVariant": 14,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 1,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 16777216,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 1,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 16777216,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 16777216,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 16777216,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 11,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 16777216,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 11,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 3,
+    "camouflageType": 3,
+    "naturePowerVariant": 10,
+    "overlayTextureId": 0,
+    "isWaterTileset": true
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 16777216,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 16777216,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 5,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 16777216,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 5,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 67108864,
+    "secretPowerEffectId": 3,
+    "camouflageType": 3,
+    "naturePowerVariant": 10,
+    "overlayTextureId": 0,
+    "isWaterTileset": true
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 67108864,
+    "secretPowerEffectId": 3,
+    "camouflageType": 3,
+    "naturePowerVariant": 10,
+    "overlayTextureId": 0,
+    "isWaterTileset": true
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 4,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 5,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 3,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 4,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 4,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 0,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 3,
+    "lineColor": 16777216,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 11,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 5,
+    "camouflageType": 9,
+    "naturePowerVariant": 4,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 1,
+    "camouflageType": 4,
+    "naturePowerVariant": 13,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 8,
+    "camouflageType": 6,
+    "naturePowerVariant": 12,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 50331648,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 33554432,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 2,
+    "camouflageType": 4,
+    "naturePowerVariant": 14,
+    "overlayTextureId": 6,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 9,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 0,
+    "secretPowerEffectId": 9,
+    "camouflageType": 1,
+    "naturePowerVariant": 10,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  },
+  {
+    "secondaryTerrainType": 0,
+    "lineColor": 83886080,
+    "secretPowerEffectId": 7,
+    "camouflageType": 13,
+    "naturePowerVariant": 7,
+    "overlayTextureId": 0,
+    "isWaterTileset": false
+  }
+]
