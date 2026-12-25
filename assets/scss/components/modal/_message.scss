@@ -1,0 +1,21 @@
+#message-selector-modal {
+  .message-selector-table {
+    min-width: 30rem;
+    table-layout: fixed;
+
+    th,
+    td {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    &.message-selector-has-id {
+      min-width: 35rem;
+
+      th:first-child,
+      td:first-child {
+        width: 5rem;
+      }
+    }
+  }
+}

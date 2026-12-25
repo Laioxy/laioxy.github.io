@@ -1,0 +1,16 @@
+#dungeon-selector-modal {
+  .dungeon-selector-table {
+    min-width: 0;
+    table-layout: auto;
+
+    th,
+    td {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    .dungeon-selector-list-scroll {
+      overflow-x: hidden;
+    }
+  }
+}

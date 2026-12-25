@@ -1,0 +1,80 @@
+{{ $translate := index hugo.Data.translate.components.modal.move .Lang }}
+{{ $params := index hugo.Data.params .Lang }}
+<div
+  class="modal fade"
+  id="move-selector-modal"
+  tabindex="-1"
+  aria-labelledby="move-selector-title"
+  data-no-results="{{ $translate.noResults }}"
+  data-category-physical="{{ $translate.physical }}"
+  data-category-special="{{ $translate.special }}"
+  data-category-status="{{ $translate.status }}"
+  data-regular-attack="{{ $translate.regularAttack }}"
+  data-sure-hit="{{ $translate.sureHit }}"
+  data-move-name-index="{{ index $params "MESSAGE_MOVE_NAME_INDEX" }}"
+  data-item-name-index="{{ index $params "MESSAGE_ITEM_NAME_INDEX" }}"
+  data-type-name-index="{{ index $params "MESSAGE_TYPE_NAME_INDEX" }}"
+  aria-hidden="true">
+  <div
+    class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-lg-down">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="move-selector-title">
+          {{ $translate.title }}
+        </h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="{{ T "close" }}"></button>
+      </div>
+      <div class="modal-body move-selector-body modal-selector-body">
+        <label class="visually-hidden" for="move-selector-search">
+          {{ $translate.searchPlaceholder }}
+        </label>
+        <input
+          class="form-control mb-2"
+          id="move-selector-search"
+          type="search"
+          autocomplete="off"
+          placeholder="{{ $translate.searchPlaceholder }}" />
+        <div
+          class="table-responsive move-selector-list-scroll modal-selector-list-scroll">
+          <table
+            class="table table-sm table-hover align-middle move-selector-table modal-selector-table mb-0">
+            <colgroup>
+              <col style="width: 10rem" />
+              <col style="width: 5.5rem" />
+              <col style="width: 5rem" />
+              <col style="width: 6rem" />
+              <col style="width: 8rem" />
+            </colgroup>
+            <thead class="sticky-top">
+              <tr>
+                <th scope="col">{{ $translate.name }}</th>
+                <th scope="col">{{ $translate.type }}</th>
+                <th scope="col">{{ $translate.category }}</th>
+                <th scope="col">{{ $translate.power }}</th>
+                <th scope="col">{{ $translate.accuracy }}</th>
+              </tr>
+            </thead>
+            <tbody id="move-selector-list"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          {{ T "close" }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          id="move-selector-confirm"
+          disabled>
+          {{ $translate.select }}
+        </button>
+      </div>
+    </div>
+    {{ partial "jsbuild" (dict "src" "js/components/modal/move.js") }}
+  </div>
+</div>

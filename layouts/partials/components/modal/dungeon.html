@@ -1,0 +1,64 @@
+{{ $translate := index hugo.Data.translate.components.modal.dungeon .Lang }}
+{{ $params := index hugo.Data.params .Lang }}
+<div
+  class="modal fade"
+  id="dungeon-selector-modal"
+  tabindex="-1"
+  aria-labelledby="dungeon-selector-title"
+  data-no-results="{{ $translate.noResults }}"
+  data-dungeon-name-index="{{ index $params "MESSAGE_DUNGEON_FULL_NAME_INDEX" }}"
+  aria-hidden="true">
+  <div
+    class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-lg-down">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="dungeon-selector-title">
+          {{ $translate.title }}
+        </h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="{{ $translate.close }}"></button>
+      </div>
+      <div class="modal-body dungeon-selector-body modal-selector-body">
+        <label class="visually-hidden" for="dungeon-selector-search">
+          {{ $translate.searchPlaceholder }}
+        </label>
+        <input
+          class="form-control mb-2"
+          id="dungeon-selector-search"
+          type="search"
+          autocomplete="off"
+          placeholder="{{ $translate.searchPlaceholder }}" />
+        <div
+          class="table-responsive dungeon-selector-list-scroll modal-selector-list-scroll">
+          <table
+            class="table table-sm table-hover align-middle dungeon-selector-table modal-selector-table mb-0">
+            <thead class="sticky-top">
+              <tr>
+                <th scope="col">{{ $translate.id }}</th>
+                <th scope="col">{{ $translate.name }}</th>
+                <th scope="col">{{ $translate.floorCount }}</th>
+              </tr>
+            </thead>
+            <tbody id="dungeon-selector-list"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          {{ $translate.close }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          id="dungeon-selector-confirm"
+          disabled>
+          {{ $translate.select }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{{ partial "jsbuild" (dict "src" "js/components/modal/dungeon.js") }}

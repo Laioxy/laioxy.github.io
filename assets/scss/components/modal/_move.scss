@@ -1,0 +1,11 @@
+#move-selector-modal {
+  .move-selector-table {
+    table-layout: fixed;
+
+    th,
+    td {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+  }
+}

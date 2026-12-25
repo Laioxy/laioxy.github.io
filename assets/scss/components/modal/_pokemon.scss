@@ -1,0 +1,20 @@
+#pokemon-selector-modal {
+  .pokemon-selector-table {
+    table-layout: fixed;
+
+    th,
+    td {
+      overflow-wrap: anywhere;
+      white-space: normal;
+
+      &:first-child {
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .pokemon-sprite-text {
+    flex-wrap: wrap;
+    line-height: 1.3;
+  }
+}

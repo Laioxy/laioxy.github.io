@@ -1,0 +1,7 @@
+title = "Search"
+searchPlaceholder = "Search IDs or names"
+id = "ID"
+name = "Name"
+select = "Select"
+close = "Close"
+noResults = "No matching items"

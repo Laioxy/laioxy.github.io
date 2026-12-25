@@ -1,0 +1,98 @@
+{{ $translate := index hugo.Data.translate.components.modal.pokemon .Lang }}
+{{ $params := index hugo.Data.params .Lang }}
+{{ $pokemonTranslate := index hugo.Data.translate.pokemon .Lang }}
+<div
+  class="modal fade"
+  id="pokemon-selector-modal"
+  tabindex="-1"
+  aria-labelledby="pokemon-selector-title"
+  data-no-results="{{ $translate.noResults }}"
+  data-pokemon-name-index="{{ index $params "MESSAGE_POKEMON_NAME_INDEX" }}"
+  data-type-name-index="{{ index $params "MESSAGE_TYPE_NAME_INDEX" }}"
+  data-ability-name-index="{{ index $params "MESSAGE_ABILITY_NAME_INDEX" }}"
+  data-subnames="{{ $pokemonTranslate.subname | jsonify }}"
+  aria-hidden="true">
+  <div
+    class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-lg-down">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="pokemon-selector-title">
+          {{ $translate.title }}
+        </h2>
+        <label class="visually-hidden" for="pokemon-selector-sort">
+          {{ $translate.sort }}
+        </label>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="{{ $translate.close }}"></button>
+      </div>
+      <div class="modal-body pokemon-selector-body modal-selector-body">
+        <div class="d-flex flex-column flex-md-row gap-2 mb-2">
+          {{/* 検索欄 */}}
+          <label class="visually-hidden" for="pokemon-selector-search">
+            {{ $translate.searchPlaceholder }}
+          </label>
+          <input
+            class="form-control"
+            id="pokemon-selector-search"
+            type="search"
+            autocomplete="off"
+            placeholder="{{ $translate.searchPlaceholder }}" />
+
+          {{/* ソート */}}
+          <div class="input-group flex-shrink-0 w-auto">
+            <label class="input-group-text" for="pokemon-selector-sort">
+              {{ $translate.sort }}
+            </label>
+            <select
+              class="form-select form-select-sm w-auto"
+              id="pokemon-selector-sort">
+              <option value="id">{{ $translate.sortId }}</option>
+              <option value="name">{{ $translate.sortName }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div
+          class="table-responsive pokemon-selector-list-scroll modal-selector-list-scroll">
+          <table
+            class="table table-sm table-hover align-middle pokemon-selector-table modal-selector-table mb-0">
+            <colgroup>
+              <col style="width: 2.7rem" />
+              <col style="width: 12rem" />
+              <col style="width: 6rem" />
+              <col style="width: 8rem" />
+              <col style="width: 8rem" />
+            </colgroup>
+            <thead class="sticky-top">
+              <tr>
+                <th scope="col">
+                  {{ $translate.pokemonId }}
+                </th>
+                <th scope="col">{{ $translate.name }}</th>
+                <th scope="col">{{ $translate.type }}</th>
+                <th scope="col" colspan="2">{{ $translate.ability }}</th>
+              </tr>
+            </thead>
+            <tbody id="pokemon-selector-list"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          {{ T "close" }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          id="pokemon-selector-confirm"
+          disabled>
+          {{ $translate.select }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{{ partial "jsbuild" (dict "src" "js/components/modal/pokemon.js") }}
