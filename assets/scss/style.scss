@@ -1,4 +1,11 @@
 // ナビゲーションバー height (h1～h6のscroll-marginと連動)
+@use "components/modal/common";
+@use "components/modal/item";
+@use "components/modal/pokemon";
+@use "components/modal/move";
+@use "components/modal/dungeon";
+@use "components/modal/message";
+
 $navbar-height: 3.5rem;
 
 @font-face {
@@ -68,6 +75,10 @@ html {
       transform: translateY(-100%);
     }
   }
+  // タブでshiftを押すとoutlineが出るのが邪魔なので消す
+  .tab-pane {
+    outline: none;
+  }
   // @media only screen and (max-width: 768px) {
   //   input[type="text"],
   //   input[type="number"],
@@ -84,6 +95,16 @@ h4,
 h5,
 h6 {
   scroll-padding-top: $navbar-height;
+}
+
+.modal-body {
+  h1,
+  h2,
+  h3 {
+    border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+    margin-bottom: 1rem;
+    padding-bottom: 0.3em;
+  }
 }
 
 /* alertの最終要素の下マージン削除 */
@@ -144,6 +165,28 @@ h6 {
 
 .small-text {
   font-size: 0.8rem;
+}
+
+.pokemon-sprite-text {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding-left: 40px;
+  max-width: 100%;
+  position: relative;
+
+  img {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    image-rendering: pixelated;
+    z-index: 3; // floating-label の label より前に出す
+  }
+
+  > span {
+    min-width: 0;
+  }
 }
 
 /* Select2 ダークモード対応 */

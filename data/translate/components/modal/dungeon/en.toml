@@ -1,0 +1,8 @@
+title = "Select dungeon"
+searchPlaceholder = "Search dungeon IDs or names"
+id = "ID"
+name = "Name"
+floorCount = "Floors"
+select = "Select"
+close = "Close"
+noResults = "No dungeons found"

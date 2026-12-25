@@ -37,8 +37,9 @@
     </h5>
 
     <div class="row g-2 mb-3">
-      {{ partial "parts/linkBlock" "/damage/calc" }}
-      {{ partial "parts/linkBlock" "/damage/hiddenpower" }}
+      {{/* ダメージ計算関連 */}}
+      {{ partial "parts/sectionBlock" "/damage" }}
+
       {{ partial "parts/linkBlock" "/checker/pokemon" }}
 
       {{/* 英語ページは一時的に何も出さない */}}

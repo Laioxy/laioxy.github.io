@@ -1,0 +1,24 @@
+{{/* assets/data/pokemonSprite.json に含まれるアセットパスを元にアセット公開 */}}
+{{ $published := slice }}
+
+{{ range $path := . }}
+  {{ if eq (printf "%T" $path) "string" }}
+    {{ $lowerPath := strings.ToLower $path }}
+
+    {{ if and
+      (ne $path "")
+      (not (strings.HasPrefix $lowerPath "http://"))
+      (not (strings.HasPrefix $lowerPath "https://"))
+    }}
+      {{/* assetsからの相対パスに変換 */}}
+      {{ $assetPath := strings.TrimPrefix "/" $path }}
+
+      {{ with resources.Get $assetPath }}
+        {{/* 画像のみ公開 */}}
+        {{ if reflect.IsImageResource . }}
+          {{ $published = $published | append .RelPermalink }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}

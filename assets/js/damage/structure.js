@@ -558,6 +558,9 @@ export class DungeonState {
  */
 export class DamageData {
   damage = 0; // 技のダメージ
+  // 乱数ごとのダメージ (計算ツール用)
+  damageVarianceResults = null;
+  damageVarianceApplied = false;
   damageMessage = 0;
   typeMatchup = 2; // タイプ相性値 (0=効果無い, 1=今一つ, 2=普通, 3=抜群)
   type = 0; // 技のタイプ

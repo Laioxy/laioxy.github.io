@@ -1,0 +1,38 @@
+.modal-selector-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.modal-selector-list-scroll {
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.modal-selector-table {
+  thead th {
+    background-color: var(--bs-body-bg);
+  }
+
+  tbody {
+    tr[role="button"] {
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 2px solid var(--bs-primary);
+        outline-offset: -2px;
+      }
+    }
+    td {
+      height: 3rem;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .modal-selector-table tbody td {
+    height: 3rem;
+  }
+}

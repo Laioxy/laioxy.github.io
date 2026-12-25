@@ -16,6 +16,9 @@ close = "Close"
 copy = "Copy"
 changelog = "Changelog"
 related = "Related"
+iqvalue = "IQ Value"
+iqgroup = "IQ Group"
+status = "Status"
 
 copyright = """
 The copyrights and trademarks of Pokémon (Pocket Monsters), as well as the game screenshots, character images, and other visuals featured on this site, belong to Nintendo and its affiliated companies.
@@ -53,6 +56,38 @@ hatenaBlog = "Hatena Blog"
 outputFullWidth = "Output in full-width"
 outputHalfWidth = "Output in half-width"
 outputWithoutSpaceLinebreak = "Output without spaces or line breaks"
+
+[dungeonCalc]
+otherSettings = "Other"
+hiddenPower = "Hidden Power"
+hiddenPowerType = "Hidden Power type"
+hiddenPowerPower = "Hidden Power power"
+linkedMoves = "Linked moves"
+power = "Power"
+movesOutOfPp = "Moves with 0 PP"
+player = "Player"
+typeSlot = "Type"
+abilitySlot = "Ability"
+applyStatus = "Apply to stats"
+statusRank = "Stat stage"
+halfRank = "Half stage"
+moves = "Moves"
+regularAttack = "Regular attack"
+level = "Level"
+version = "Version"
+weather = "Weather"
+floor = "Floor"
+japaneseRegion = "Japanese version"
+dungeon = "Dungeon"
+removeMove = "Remove move"
+attack = "Attack"
+defense = "Defense"
+specialAttack = "Special Attack"
+specialDefense = "Special Defense"
+negativeStatus = "Negative Status"
+lowHp = "Low HP"
+burn = "Burn"
+moveLimit = "(max 8)"
 
 # ふしぎなメール生成機
 [wondermail]
@@ -169,45 +204,3 @@ enterPasswordPlaceholder = "Enter an SOS Mail password (spaces and line breaks a
 # リスト
 [listIdToHex]
 other = "IDを16進数で表示"
-
-# 道具
-[itemBuyPrice]
-other = "買値"
-[itemSellPrice]
-other = "売値"
-[itemCategory]
-other = "カテゴリ"
-[itemCategory_0]
-other = "投擲物(トゲ)"
-[itemCategory_1]
-other = "投擲物(石)"
-[itemCategory_2]
-other = "きのみ/タネ/飲料"
-[itemCategory_3]
-other = "食料/グミ"
-[itemCategory_4]
-other = "装備品"
-[itemCategory_5]
-other = "わざマシン"
-[itemCategory_6]
-other = "ポケ"
-[itemCategory_7]
-other = "(未使用)"
-[itemCategory_8]
-other = "その他"
-[itemCategory_9]
-other = "ふしぎだま"
-[itemCategory_10]
-other = "連結箱"
-[itemCategory_11]
-other = "しようごマシン"
-[itemCategory_12]
-other = "宝箱"
-[itemCategory_13]
-other = "宝箱2 (未使用？)"
-[itemCategory_14]
-other = "宝箱3 (未使用？)"
-[itemCategory_15]
-other = "専用道具"
-[itemIsValidOnly]
-other = "有効な道具のみ"

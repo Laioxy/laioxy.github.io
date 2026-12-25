@@ -1,0 +1,7 @@
+title = "検索"
+searchPlaceholder = "IDまたは名称を検索"
+id = "ID"
+name = "名称"
+select = "選択"
+close = "閉じる"
+noResults = "該当する項目がありません"

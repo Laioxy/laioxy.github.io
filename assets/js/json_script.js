@@ -3,6 +3,8 @@
  */
 const jsonPathsArray = {
   pokemon: '/data/pokemon.min.json',
+  pokemonSprite: '/data/pokemonSprite.min.json',
+  typeSprite: '/data/typeSprite.min.json',
   item: '/data/item.min.json',
   move: '/data/move.min.json',
   dungeon: '/data/dungeon.min.json',
@@ -13,9 +15,7 @@ const jsonPathsArray = {
   floor_table_t: '/data/floor_table_t.min.json',
   floor_table_y: '/data/floor_table_y.min.json',
   fixed: '/data/fixed.min.json',
-  entityItem: '/data/entityItem.min.json',
-  entityPokemon: '/data/entityPokemon.min.json',
-  entityTrap: '/data/entityTrap.min.json',
+  tileset: '/data/tileset.min.json',
   pokemonSpriteSizes: '/data/sky/pokemon_sprite_sizes.min.json',
   pokemonMovesets2: '/data/sky/pokemon-movesets_waza_p2.min.json',
   secondaryTerrainTypes: '/data/sky/secondary-terrain-types.min.json',

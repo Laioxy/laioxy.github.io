@@ -1,5 +1,6 @@
 import { MessageUtils } from 'js/utils/messageUtils.js';
 import { jsonData } from './../json_store.js';
+import { PokemonSprite } from 'js/pokemonSprite.js';
 import * as params from './../param';
 
 // スポーンデータ (ポケモン・ダンジョンタブ用)
@@ -179,17 +180,6 @@ const RECRUIT_CHALLENGE_DUNGEON_ID = 400;
 /** [ダンジョン] イベント勧誘仮ダンジョンID */
 const RECRUIT_EVENT_DUNGEON_ID = 500;
 
-function getUnownSuffix(index) {
-  if (index < 25) {
-    // B-Z
-    return '-' + String.fromCharCode(97 + index + 1); // 97 = 'a'
-  } else if (index === 25) {
-    return '-exclamation';
-  } else {
-    return '-question';
-  }
-}
-
 const checkPokemonData = [
   // Regular Pokemon 1-492 (except 412, 413, 422, 423)
   ...Array.from({ length: 492 }, (_, i) => {
@@ -199,7 +189,6 @@ const checkPokemonData = [
       baseId: id,
       formId: 0,
       sortId: id,
-      imageSuffix: '',
     };
   }).filter((x) => x !== null),
   // Unown forms (B-Z, !, ?)
@@ -207,22 +196,24 @@ const checkPokemonData = [
     baseId: 201,
     formId: i + 1,
     sortId: 201 + (i + 1) / 100,
-    imageSuffix: getUnownSuffix(i),
   })),
   // Burmy/Wormadam forms (Sandy, Grass, Trash)
-  { baseId: 412, formId: 1, sortId: 412.0, imageSuffix: '-sandy' },
-  { baseId: 412, formId: 0, sortId: 412.1, imageSuffix: '' },
-  { baseId: 412, formId: 2, sortId: 412.2, imageSuffix: '-trash' },
-  { baseId: 10004, formId: 1, sortId: 413.0, imageSuffix: '' },
-  { baseId: 413, formId: 0, sortId: 413.1, imageSuffix: '' },
-  { baseId: 10005, formId: 2, sortId: 413.2, imageSuffix: '' },
+  { baseId: 412, formId: 1, sortId: 412.0 },
+  { baseId: 412, formId: 0, sortId: 412.1 },
+  { baseId: 412, formId: 2, sortId: 412.2 },
+  { baseId: 10004, formId: 1, sortId: 413.0 },
+  { baseId: 413, formId: 0, sortId: 413.1 },
+  { baseId: 10005, formId: 2, sortId: 413.2 },
   // Shellos/Gastrodon forms
-  { baseId: 422, formId: 1, sortId: 422.0, imageSuffix: '-east' },
-  { baseId: 422, formId: 0, sortId: 422.1, imageSuffix: '' },
-  { baseId: 423, formId: 1, sortId: 423.0, imageSuffix: '-east' },
-  { baseId: 423, formId: 0, sortId: 423.1, imageSuffix: '' },
+  { baseId: 422, formId: 1, sortId: 422.0 },
+  { baseId: 422, formId: 0, sortId: 422.1 },
+  { baseId: 423, formId: 1, sortId: 423.0 },
+  { baseId: 423, formId: 0, sortId: 423.1 },
 ].sort((a, b) => a.sortId - b.sortId);
 
+/**
+ * チェッカーを初期化してポケモン一覧を表示
+ */
 async function loadPokemon() {
   // JSON読込
   await fetchJsonData();
@@ -231,13 +222,15 @@ async function loadPokemon() {
   const container = document.getElementById('pokemon-list');
   container.innerHTML = '';
   for (let [i, pokemon] of checkPokemonData.entries()) {
+    const pokemonId = indexToPokemonId(i);
+    const spriteUrl = new PokemonSprite(pokemonId).getUrl();
     const div = parseHTML(`
       <div
         class="pokemon-grid"
         data-base-id="${pokemon.baseId}"
         data-form-id="${pokemon.formId}"
-        data-id="${indexToPokemonId(i)}"
-        style="background-image: url(${getPokemonSpriteUrl(i)})"
+        data-id="${pokemonId}"
+        style="background-image: url(${spriteUrl})"
       ><div>
       `);
     container.appendChild(div);
@@ -536,40 +529,6 @@ function indexToPokemonId(indexId) {
 }
 
 /**
- * ポケモンIDから IndexId に逆変換
- * @param {*} pokemonId
- */
-function pokemonIdToIndex(pokemonId) {
-  let id = pokemonId;
-  const formIds = [
-    [438, 0x1bf], // 砂ミノムッチ
-    [439, 0x1c0], // 草ミノムッチ
-    [440, 0x1c1], // 鋼ミノムッチ
-    [441, 0x1c2], // 砂ミノマダム
-    [442, 0x1c3], // 草ミノマダム
-    [443, 0x1c4], // 鋼ミノマダム
-    [452, 0x1ce], // 東カラナクシ
-    [453, 0x1cf], // 西カラナクシ
-    [454, 0x1d0], // 東トリトドン
-    [455, 0x1d1], // 西トリトドン
-  ];
-
-  // 姿違いの値変換
-  for (const [baseId, altId] of formIds) {
-    if (pokemonId === altId) {
-      return baseId;
-    }
-  }
-  // 除外する姿違いをスキップ
-  for (let i = bannedPokemonIds.length - 1; i >= 0; i--) {
-    const jumpId = bannedPokemonIds[i];
-    if (id > jumpId) id--;
-  }
-  // 初期値が1スタートなので、こちらは-1する
-  return id - 1;
-}
-
-/**
  * ポケモンのスポーン情報を作成
  * @returns
  */
@@ -661,11 +620,12 @@ function createGuide() {
 
     ids.push(id);
     const pokemon = PokemonData[id];
+    const spriteUrl = new PokemonSprite(id).getUrl();
     const gridHtml = `
       <div class="recruit-pokemon-grid rounded" data-id="${id}">
         <div class="recruit-pokemon-grid-inner">
           <h6>
-            <img class="recruit-pokemon-img" src="${getPokemonSpriteUrl(i)}">
+            <img class="recruit-pokemon-img" src="${spriteUrl}">
             <span>${spawn.name}</span>
           </h6>
           <p class="recruit-rate small-text">
@@ -1007,10 +967,10 @@ function createRecruitDungeon() {
     const pokemonGridWrapElement = dungeonGridElement.querySelector('.pokemon-grid-wrap');
     for (const spawn of spawnGroup[dungeonId]) {
       const pokemonId = spawn.pokemonId;
-      const indexId = pokemonIdToIndex(pokemonId);
+      const spriteUrl = new PokemonSprite(pokemonId).getUrl();
       const pokemonGridHtml = `
         <div class="pokemon-grid position-relative" data-id="${pokemonId}"
-          style="background-image: url(${getPokemonSpriteUrl(indexId)})">
+          style="background-image: url(${spriteUrl})">
         </div>
       `;
       const pokemonGrid = parseHTML(pokemonGridHtml);
@@ -1026,33 +986,6 @@ function createRecruitDungeon() {
     recruitDungeonWrap.appendChild(dungeonGridElement);
   }
 
-  // // イベント勧誘
-  // const eventGridHtml = `
-  //   <div class="recruit-dungeon-grid rounded">
-  //     <p class="dungeon-name">イベント</p>
-  //     <div class="pokemon-grid-wrap">
-  //     </div>
-  //   </div>`;
-  // const eventGridElement = parseHTML(eventGridHtml);
-  // const eventPokemonGridWrapElement = eventGridElement.querySelector('.pokemon-grid-wrap');
-  // for (const event of eventRectuit) {
-  //   const pokemonId = event.id;
-  //   const indexId = pokemonIdToIndex(pokemonId);
-  //   const pokemonGridHtml = `
-  //       <div class="pokemon-grid position-relative" data-id="${pokemonId}"
-  //         style="background-image: url(${getPokemonSpriteUrl(indexId)})">
-  //       </div>
-  //     `;
-  //   const pokemonGrid = parseHTML(pokemonGridHtml);
-  //   pokemonGrid.addEventListener('click', function () {
-  //     // チェッカーのポケモンをトグル
-  //     const checkerGrid = document.querySelector(`#pokemon-list .pokemon-grid[data-id="${pokemonId}"]`);
-  //     if (checkerGrid) {
-  //       togglePokemonChecked(checkerGrid);
-  //     }
-  //   });
-  //   eventPokemonGridWrapElement.appendChild(pokemonGrid);
-  // }
   // recruitDungeonWrap.appendChild(eventGridElement);
 }
 
@@ -1161,21 +1094,17 @@ function getDungeonDisplayName(id) {
 }
 
 /**
- * ポケモンのスプライト画像URLを取得 (by PokeAPI)
- * @param {*} indexId
- * @returns
- */
-function getPokemonSpriteUrl(indexId) {
-  const imagePokemonData = checkPokemonData[indexId];
-  const imageUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-vii/icons/${imagePokemonData.baseId}${imagePokemonData.imageSuffix}.png`;
-  return imageUrl;
-}
-
-/**
- * JSONデータを取得
+ * チェッカーのJSONデータを取得
  */
 async function fetchJsonData() {
-  const data = await jsonData.load(['pokemon', 'dungeon', 'floor_info_s', 'floor_table_s', 'message']);
+  const data = await jsonData.load([
+    'pokemon',
+    'pokemonSprite',
+    'dungeon',
+    'floor_info_s',
+    'floor_table_s',
+    'message',
+  ]);
   PokemonData = data.pokemon;
   DungeonData = data.dungeon;
   FloorData = data.floor_info_s;

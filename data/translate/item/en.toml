@@ -1,0 +1,18 @@
+itemCategory = [
+  'Thrown items (spikes)',
+  'Thrown items (rocks)',
+  'Berries/Seeds/Drinks',
+  'Food/Gummis',
+  'Equipment',
+  'TMs',
+  'Poké',
+  '(Unused)',
+  'Other',
+  'Orbs',
+  'Link Boxes',
+  'Used TMs',
+  'Treasure Boxes',
+  'Treasure Boxes 2',
+  'Treasure Boxes 3',
+  'Exclusive Items',
+]

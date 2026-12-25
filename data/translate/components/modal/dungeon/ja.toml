@@ -1,0 +1,8 @@
+title = "ダンジョン選択"
+searchPlaceholder = "IDまたはダンジョン名を検索"
+id = "ID"
+name = "名称"
+floorCount = "フロア数"
+select = "選択"
+close = "閉じる"
+noResults = "該当するダンジョンがありません"

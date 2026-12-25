@@ -1,0 +1,63 @@
+{{ $translate := index hugo.Data.translate.components.modal.message .Lang }}
+<div
+  class="modal fade"
+  id="message-selector-modal"
+  tabindex="-1"
+  aria-labelledby="message-selector-title"
+  data-no-results="{{ $translate.noResults }}"
+  aria-hidden="true">
+  <div
+    class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-lg-down">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="message-selector-title">
+          {{ $translate.title }}
+        </h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="{{ $translate.close }}"></button>
+      </div>
+      <div class="modal-body message-selector-body modal-selector-body">
+        <label class="visually-hidden" for="message-selector-search">
+          {{ $translate.searchPlaceholder }}
+        </label>
+        <input
+          class="form-control mb-2"
+          id="message-selector-search"
+          type="search"
+          autocomplete="off"
+          placeholder="{{ $translate.searchPlaceholder }}" />
+        <div
+          class="table-responsive message-selector-list-scroll modal-selector-list-scroll">
+          <table
+            class="table table-sm table-hover align-middle message-selector-table modal-selector-table mb-0">
+            <thead class="sticky-top">
+              <tr>
+                <th id="message-selector-id-header" scope="col">
+                  {{ $translate.id }}
+                </th>
+                <th scope="col">{{ $translate.name }}</th>
+              </tr>
+            </thead>
+            <tbody id="message-selector-list"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          {{ $translate.close }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          id="message-selector-confirm"
+          disabled>
+          {{ $translate.select }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{{ partial "jsbuild" (dict "src" "js/components/modal/message.js") }}

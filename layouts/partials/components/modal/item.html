@@ -1,0 +1,76 @@
+{{ $translate := index hugo.Data.translate.components.modal.item .Lang }}
+{{ $params := index hugo.Data.params .Lang }}
+{{ $itemTranslate := index hugo.Data.translate.item .Lang }}
+<div
+  class="modal fade"
+  id="item-selector-modal"
+  tabindex="-1"
+  aria-labelledby="item-selector-title"
+  data-no-results="{{ $translate.noResults }}"
+  data-aura-bow-name="{{ $translate.auraBow }}"
+  data-item-name-index="{{ index $params "MESSAGE_ITEM_NAME_INDEX" }}"
+  data-item-categories="{{ $itemTranslate.itemCategory | jsonify }}"
+  aria-hidden="true">
+  <div
+    class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-lg-down">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="item-selector-title">
+          {{ $translate.title }}
+        </h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="{{ $translate.close }}"></button>
+      </div>
+      <div class="modal-body item-selector-body modal-selector-body">
+        <label class="visually-hidden" for="item-selector-search">
+          {{ $translate.searchPlaceholder }}
+        </label>
+        <input
+          class="form-control mb-2"
+          id="item-selector-search"
+          type="search"
+          autocomplete="off"
+          placeholder="{{ $translate.searchPlaceholder }}" />
+        <div
+          class="table-responsive item-selector-list-scroll modal-selector-list-scroll">
+          <table
+            class="table table-sm table-hover align-middle item-selector-table modal-selector-table mb-0">
+            <colgroup>
+              <col style="width: 5rem" />
+              <col style="width: 16rem" />
+              <col style="width: 12rem" />
+              <col style="width: 8rem" />
+              <col style="width: 8rem" />
+            </colgroup>
+            <thead class="sticky-top">
+              <tr>
+                <th scope="col">{{ $translate.id }}</th>
+                <th scope="col">{{ $translate.name }}</th>
+                <th scope="col">{{ $translate.category }}</th>
+                <th scope="col">{{ $translate.buyPrice }}</th>
+                <th scope="col">{{ $translate.sellPrice }}</th>
+              </tr>
+            </thead>
+            <tbody id="item-selector-list"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          {{ $translate.close }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          id="item-selector-confirm"
+          disabled>
+          {{ $translate.select }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{{ partial "jsbuild" (dict "src" "js/components/modal/item.js") }}

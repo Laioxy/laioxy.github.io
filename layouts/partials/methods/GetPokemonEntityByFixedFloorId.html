@@ -1,8 +1,30 @@
-<!-- 固定フロアIDからポケモンエンティティを取得 -->
-{{ $entityPokemon_json := resources.Get "data/entityPokemon.json" | transform.Unmarshal }}
-
+{{ $fixedData := resources.Get "data/fixed.json" | transform.Unmarshal }}
 {{ $fixed := partial "methods/GetFixedFloorById" (int .) }}
-{{ $entities := where $fixed.Entries "EntityId" "ge" 0 }}
-{{ range $entity := $entities }}
-  {{ $entityPokemonData := index $entityPokemon_json (int $entity.EntityId) }}
+{{ $entityData := $fixedData.entity }}
+{{ $result := slice }}
+{{ range $action := $fixed.actions }}
+  {{ if isset $action "entity_rule_id" }}
+    {{ $spawn := index $entityData.entity_spawn_table (int $action.entity_rule_id) }}
+    {{ $monster := index $entityData.monster_spawn_list (int $spawn.monster_id) }}
+    {{ if gt (int $monster.md_idx) 0 }}
+      {{ $status := index $entityData.monster_spawn_stats_table (int $monster.stats_entry) }}
+      {{ $pokemonEntity := dict
+        "PokemonId" $monster.md_idx
+        "StatusId" $monster.stats_entry
+        "EntityType" $monster.enemy_settings
+        "Status" (dict
+          "Lv" $status.level
+          "Exp" $status.exp_yield
+          "Unused" $status.unkA
+          "H" $status.H
+          "A" $status.A
+          "B" $status.B
+          "C" $status.C
+          "D" $status.D
+        )
+      }}
+      {{ $result = $result | append $pokemonEntity }}
+    {{ end }}
+  {{ end }}
 {{ end }}
+{{ return $result }}
