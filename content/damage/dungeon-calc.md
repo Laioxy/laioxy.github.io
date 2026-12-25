@@ -2,6 +2,7 @@
 title: "一括ダメージ計算機"
 description: "ダンジョンに出現する敵に与えるダメージをまとめて計算する。"
 layout: "dungeon-calc"
+weight: 2
 ---
 
 ### 概要

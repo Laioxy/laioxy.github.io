@@ -2,6 +2,7 @@
 title: "Dungeon Damage Calculator"
 description: "Calculate damage against all enemies appearing on a dungeon floor."
 layout: "dungeon-calc"
+weight: 2
 ---
 
 ### Overview
