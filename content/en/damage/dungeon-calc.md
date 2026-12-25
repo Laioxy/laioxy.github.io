@@ -97,6 +97,6 @@ They are not supported on this page. Please use the [damage calculator (JP)]({{<
 
 ### Changelog
 
-##### 2026/12/25
+##### 2026/12/26
 
 - Released
