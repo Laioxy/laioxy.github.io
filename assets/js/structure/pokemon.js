@@ -217,7 +217,7 @@ export class Pokemon {
 
   /**
    * 習得技データを取得
-   * @param {*} version バージョン (sky|old)
+   * @param {"sky"|"old"} version バージョン (sky|old)
    * @returns 習得技データ
    */
   getMovesets(version = 'sky') {
@@ -229,6 +229,59 @@ export class Pokemon {
       }
     }
     return this.Movesets;
+  }
+
+  /**
+   * フォルムチェンジ元のポケモンID取得
+   * (GetBaseForm: [JP]0x205435C)
+   * @returns
+   */
+  getBaseForm() {
+    const id = this.Id;
+    if (id == 0x17b || id == 0x17c || id == 0x17d || id == 0x17e) return 0x17b;
+    if (id == 0x1a3 || id == 0x1a4 || id == 0x1a5) return 0x17b;
+    if (id == 0x3d4 || id == 0x3d5) return 0x3d3;
+    if (id >= 0xca && id <= 0xe4) return 0xc9;
+    if (id == 0x3d6) return 0x3d3;
+    if (id == 0x424) return 0x424;
+    if (id == 0x425) return 0x424;
+    if (id == 0x1cd) return 0x1cc;
+    if (id == 0x1cd) return 0x1cc;
+    return id;
+  }
+
+  /**
+   * 獲得経験値を取得
+   * @param {*} level レベル
+   * @param {*} moveBonus 技使用補正
+   * @param {*} isGenius かしこさ「てんさいはだ」が有効
+   * @param {*} isWonderChest ワンダーチェストを所持
+   * @param {*} isMiracleChest ミラクルチェストを所持
+   * @param {*} isExclusiveItem 専用道具を所持
+   */
+  getMonsterExp(
+    level,
+    moveBonus = 1,
+    isGenius = false,
+    isWonderChest = false,
+    isMiracleChest = false,
+    isExclusiveItem = false,
+  ) {
+    // ベースの経験値を計算
+    const baseExp = Number(this.ExpYield);
+    let exp = baseExp + Math.floor((baseExp * (level - 1)) / 10);
+
+    // 攻撃方法補正 (0.5～1.5)
+    exp = Math.max(1, Math.floor(exp * moveBonus));
+
+    // 道具補正
+    const applyBonus = (percent) => Math.floor((exp * Math.floor((percent * 256) / 100)) / 256);
+    let bonus = 0;
+    if (isGenius) bonus += applyBonus(10);
+    if (isWonderChest) bonus += applyBonus(15);
+    if (isMiracleChest) bonus += applyBonus(30);
+    if (isExclusiveItem) bonus += applyBonus(12);
+    return exp + bonus;
   }
 }
 
